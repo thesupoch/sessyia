@@ -450,6 +450,37 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   .check{min-height:44px}
   .row-label{min-height:28px}
 }
+/* Карманная шпаргалка для печати */
+.print-dlg{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;max-width:440px;width:calc(100% - 28px)}
+.print-dlg::backdrop{background:rgba(0,0,0,.7)}
+.print-dlg h3{margin:0 0 6px;font:700 22px/1.1 var(--display);text-transform:uppercase}
+.print-dlg fieldset{border:0;padding:0;margin:14px 0 0;display:grid;gap:4px}
+.print-dlg legend{font-size:13px;color:var(--lapis);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.print-dlg .check{min-height:36px;color:var(--ink)}
+.pd-note{font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+.pd-sum{margin:16px 0 0;font-weight:600}
+.pd-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+#printSheet{position:absolute;left:-10000px;top:0;visibility:hidden;color:#000;background:#fff}
+.pp{width:194mm;height:279mm;display:grid;gap:0;overflow:hidden;break-after:page;page-break-after:always}
+.pp:last-child{break-after:auto;page-break-after:auto}
+.pp.s{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.pp.m{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.pc{border:.2mm dashed #888;margin:-.1mm;padding:1.6mm 1.8mm;display:flex;flex-direction:column;overflow:hidden;font-family:"Arial Narrow",Arial,sans-serif;line-height:1.12}
+.pc-h{font-size:4.5pt;color:#666;display:flex;justify-content:space-between;border-bottom:.15mm solid #bbb;margin-bottom:.8mm;padding-bottom:.4mm;flex:none}
+.pc-b{flex:1;min-height:0;column-fill:auto;column-gap:2mm;overflow:hidden}
+.pp.m .pc-b{column-count:2;column-rule:.15mm solid #ddd}
+.pp.s .pc-b{column-count:1}
+.pe{margin:0 0 .7mm;break-inside:avoid}
+.pe i{font-style:normal;font-weight:700;color:#555}
+.pe b{font-weight:700}
+@media print{
+  @page{size:A4;margin:8mm}
+  html,body{background:#fff!important;margin:0}
+  body.printing>*:not(#printSheet){display:none!important}
+  body.printing #printSheet{position:static;visibility:visible}
+  body:not(.printing) #printSheet{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 /* Новогоднее: гирлянда и снег */
 .garland{position:absolute;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:5;overflow:hidden}
 .garland svg{display:block;width:100%;height:100%}
@@ -541,9 +572,35 @@ body:not(.festive) .fest-toggle{top:8px}
       <label class="check"><input type="checkbox" id="onlyBad">Только ошибки</label>
       <label class="check"><input type="checkbox" id="hardOnly">Самые трудные сверху</label>
       <span class="count" id="count"></span>
+      <button class="btn print-open" id="printOpen" type="button">Карманная шпаргалка</button>
     </div>
     <ul class="qlist" id="qlist"></ul>
   </div>
+  <dialog class="print-dlg" id="printDlg" aria-labelledby="printTitle">
+    <form method="dialog">
+      <h3 id="printTitle">Карманная шпаргалка</h3>
+      <p class="pd-note">Печатается на листах A4: на каждом несколько маленьких карточек с вопросом и правильным ответом. Разрежьте по пунктиру.</p>
+      <fieldset><legend>Размер карточки</legend>
+        <label class="check"><input type="radio" name="psize" value="s" checked>Маленькая, 6,5 × 9 см (9 на листе)</label>
+        <label class="check"><input type="radio" name="psize" value="m">Средняя, 9,5 × 14 см (4 на листе)</label>
+      </fieldset>
+      <fieldset><legend>Шрифт</legend>
+        <label class="check"><input type="radio" name="pfont" value="5">Очень мелкий</label>
+        <label class="check"><input type="radio" name="pfont" value="6" checked>Мелкий</label>
+        <label class="check"><input type="radio" name="pfont" value="7">Обычный</label>
+      </fieldset>
+      <fieldset><legend>Что печатать</legend>
+        <label class="check"><input type="radio" name="pwhat" value="all" checked>Все</label>
+        <label class="check"><input type="radio" name="pwhat" value="bad">Только ошибки</label>
+      </fieldset>
+      <p class="pd-sum" id="printSum" role="status"></p>
+      <div class="pd-btns">
+        <button class="btn" value="close">Закрыть</button>
+        <button class="btn primary" id="printGo" type="button">Печать</button>
+      </div>
+      <p class="pd-note">В окне печати выберите масштаб 100% (или «Фактический размер»), без «Подогнать по странице». На телефоне выберите «Сохранить как PDF» и распечатайте файл.</p>
+    </form>
+  </dialog>
   <div id="statsView" hidden><section class="stats" id="stats" aria-label="Прогресс по предмету"></section></div>
   <footer class="foot" id="foot" hidden>
     <button class="btn primary" id="install" hidden>Установить на телефон</button>
@@ -1100,6 +1157,73 @@ function renderList() {
   $("qlist").innerHTML = rows.join("") || `<li><span class="empty">${hard ? "Вопросов с ошибками пока нет: сначала потренируйтесь." : onlyBad ? "Вопросов с ошибкой нет, или по этому запросу их не нашлось." : "Ничего не найдено. Попробуйте другое слово или номер вопроса."}</span></li>`;
   $("count").textContent = `${rows.length} ${unitOf(rows.length)}`;
 }
+
+/* ——— карманная шпаргалка для печати: листы A4, разрезанные на маленькие карточки ——— */
+const pdlg = $("printDlg");
+let printSheet = null;
+const pval = name => pdlg.querySelector(`input[name="${name}"]:checked`).value;
+function buildPrint() {
+  const size = pval("psize"), font = pval("pfont"), what = pval("pwhat"), per = size === "s" ? 9 : 4;
+  if (!printSheet) {
+    printSheet = document.createElement("div"); printSheet.id = "printSheet"; printSheet.setAttribute("aria-hidden", "true");
+    document.body.appendChild(printSheet);
+  }
+  printSheet.innerHTML = "";
+  const queue = [];
+  for (let i = 0; i < N; i++) {
+    if (what === "bad" && status(i) !== "bad") continue;
+    const q = Q[i], a = (q.b ? ticketText(q) : q.o[q.a]).replace(/\s+/g, " ").trim();
+    queue.push({ n: label(i), qw: q.q.replace(/\s+/g, " ").trim().split(" "), aw: a.split(" "), arrow: true, cont: false });
+  }
+  const count = queue.length;
+  if (!count) return { count, cards: 0, pages: 0 };
+  let page = null, body = null;
+  const cards = [];
+  const newCard = () => {
+    if (!page || page.children.length === per) {
+      page = document.createElement("div"); page.className = "pp " + size; printSheet.appendChild(page);
+    }
+    const c = document.createElement("div"); c.className = "pc"; c.style.fontSize = font + "pt";
+    c.innerHTML = `<div class="pc-h"><span>${esc(SUB.short)}</span><span></span></div><div class="pc-b"></div>`;
+    page.appendChild(c); cards.push(c); body = c.lastChild;
+  };
+  const over = () => body.scrollWidth > body.clientWidth + 1 || body.scrollHeight > body.clientHeight + 1;
+  const html = (e, qw, aw) => `<i>${esc(e.n)}${e.cont ? " (прод.)" : "."}</i> ${esc(qw.join(" "))}` +
+    (aw.length ? ` <b>${e.arrow ? "→ " : ""}${esc(aw.join(" "))}</b>` : "");
+  newCard();
+  while (queue.length) {
+    const e = queue.shift(), qn = e.qw.length;
+    const p = document.createElement("p"); p.className = "pe"; body.appendChild(p);
+    const setK = k => { p.innerHTML = html(e, e.qw.slice(0, Math.min(k, qn)), e.aw.slice(0, Math.max(0, k - qn))); };
+    setK(qn + e.aw.length);
+    if (!over()) continue;
+    if (body.children.length > 1) { p.remove(); newCard(); queue.unshift(e); continue; }
+    // Запись не влезает даже в пустую карточку (длинный билет): кладём сколько поместится, остальное — в следующую.
+    let lo = 1, hi = qn + e.aw.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; setK(mid); if (over()) hi = mid - 1; else lo = mid; }
+    setK(lo);
+    queue.unshift({ n: e.n, qw: e.qw.slice(Math.min(lo, qn)), aw: e.aw.slice(Math.max(0, lo - qn)), arrow: e.arrow && lo <= qn, cont: true });
+    newCard();
+  }
+  cards.forEach((c, i) => { c.querySelector(".pc-h span:last-child").textContent = `${i + 1} / ${cards.length}`; });
+  return { count, cards: cards.length, pages: printSheet.children.length };
+}
+function updatePrint() {
+  const r = buildPrint();
+  $("printSum").textContent = r.count
+    ? `${r.count} ${unitOf(r.count)} → ${r.cards} ${plural(r.cards, "карточка", "карточки", "карточек")} на ${r.pages} ${plural(r.pages, "листе", "листах", "листах")} A4`
+    : "Нечего печатать: ошибок пока нет.";
+  $("printGo").disabled = !r.count;
+}
+$("printOpen").onclick = () => { pdlg.showModal(); updatePrint(); };
+pdlg.addEventListener("change", updatePrint);
+pdlg.addEventListener("keydown", e => e.stopPropagation());
+$("printGo").onclick = () => {
+  updatePrint();
+  document.body.classList.add("printing");
+  window.print();
+};
+addEventListener("afterprint", () => document.body.classList.remove("printing"));
 
 /* ——— прогресс: готовность и история экзаменов ——— */
 function readiness(sub) {
