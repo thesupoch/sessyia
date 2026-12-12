@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A1220">
+<meta name="theme-color" content="#050505">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -14,29 +14,29 @@
 <title>Подготовка к сессии — тренажёр по тестам</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A1220;          /* ночной тёмно-синий */
-  --paper:rgba(11,21,36,.92); /* карточки поверх кругов */
-  --ink:#EEF1F4;
-  --ink-soft:#A3AFBD;
-  --line:#2C3D53;
-  --lapis:#6CC4F5;       /* голубой — действия */
-  --tile:#6CC4F5;        /* голубой — верно */
-  --tile-bg:#10304A;
-  --brick:#FF7A8A;       /* ошибка */
-  --brick-bg:#35131E;
-  --gold:#FFFFFF;
-  --empty:#1A2A3E;
-  --on-accent:#0A1220;
-  --strong:#EEF1F4; --on-strong:#0A1220; --strong-soft:#4A5869; --strong-track:#C9D2DC; --strong-ok:#2F7FB8;
-  --hover:#13263B; --mark:rgba(108,196,245,.14); --note-ink:#A9DDF9;
-  --chip:#16263A;
+  --bg:#050505;          /* почти чёрный */
+  --paper:#111111;       /* карточки */
+  --ink:#F4F4F4;
+  --ink-soft:#8C8C8C;
+  --line:#242424;
+  --lapis:#D4FF2A;       /* лайм — действия */
+  --tile:#D4FF2A;        /* лайм — верно */
+  --tile-bg:#1A2006;
+  --brick:#FF4D6D;       /* розово-красный — ошибка */
+  --brick-bg:#2B0E15;
+  --gold:#FFFFFF;        /* текущий вопрос — белая рамка */
+  --empty:#1F1F1F;
+  --on-accent:#0A0A0A;   /* текст на лайме и розовом */
+  --strong:#FFFFFF; --on-strong:#0A0A0A; --strong-soft:#5E5E5E; --strong-track:#DADADA; --strong-ok:#7A9900;
+  --hover:#181818; --mark:rgba(212,255,42,.16); --note-ink:#D4FF2A;
+  --chip:#1E1E1E;
   color-scheme:dark;
-  --display:"Fira Sans Extra Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
-  --body:"Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --r-lg:0; --r-md:0; --r-sm:1px;
+  --display:"Oswald", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body:"Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r-lg:16px; --r-md:12px; --r-sm:3px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -512,124 +512,16 @@ body:not(.festive) .fest-toggle{top:8px}
   .fest-toggle,body:not(.festive) .fest-toggle{top:2px;right:-6px;width:40px;height:40px;background:var(--bg);z-index:6}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ——— Стиль «Ночь»: тёмно-синий фон, белые круги, узкий белый шрифт, голубой акцент ——— */
-*,*::before,*::after{border-radius:0!important}
-
-body{background:linear-gradient(180deg,#0A1220 0%,#0C1A2B 58%,#10263A 100%) fixed;font-size:17px;font-weight:500;font-size-adjust:ex-height .46;font-variant-numeric:lining-nums}
-body::before{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23EEF1F4' stroke-opacity='.32' stroke-width='1.3'%3E%3Ccircle cx='120' cy='60' r='260'/%3E%3Ccircle cx='420' cy='330' r='300'/%3E%3Ccircle cx='760' cy='560' r='280'/%3E%3Ccircle cx='1060' cy='760' r='290'/%3E%3Ccircle cx='1330' cy='300' r='230'/%3E%3Ccircle cx='250' cy='880' r='240'/%3E%3C/g%3E%3Cg fill='%23EEF1F4' fill-opacity='.6'%3E%3Ccircle cx='323' cy='238' r='4'/%3E%3Ccircle cx='597' cy='576' r='4'/%3E%3Ccircle cx='905' cy='793' r='4'/%3E%3Ccircle cx='1199' cy='520' r='4'/%3E%3Ccircle cx='480' cy='690' r='4'/%3E%3Ccircle cx='1110' cy='1000' r='4'/%3E%3C/g%3E%3Cg fill='%236CC4F5'%3E%3Crect x='0' y='921' width='4' height='9' opacity='0.59' transform='rotate(131 0 921)'/%3E%3Crect x='474' y='752' width='7' height='13' opacity='0.65' transform='rotate(123 474 752)'/%3E%3Crect x='1176' y='242' width='5' height='15' opacity='0.33' transform='rotate(126 1176 242)'/%3E%3Crect x='985' y='468' width='8' height='16' opacity='0.58' transform='rotate(22 985 468)'/%3E%3Crect x='1329' y='689' width='6' height='13' opacity='0.80' transform='rotate(164 1329 689)'/%3E%3Crect x='536' y='335' width='7' height='11' opacity='0.46' transform='rotate(27 536 335)'/%3E%3Crect x='617' y='295' width='8' height='13' opacity='0.78' transform='rotate(131 617 295)'/%3E%3Crect x='84' y='273' width='6' height='13' opacity='0.41' transform='rotate(76 84 273)'/%3E%3Crect x='1309' y='55' width='5' height='11' opacity='0.81' transform='rotate(120 1309 55)'/%3E%3Crect x='741' y='166' width='5' height='10' opacity='0.53' transform='rotate(66 741 166)'/%3E%3Crect x='479' y='532' width='6' height='10' opacity='0.55' transform='rotate(163 479 532)'/%3E%3Crect x='1243' y='635' width='6' height='13' opacity='0.68' transform='rotate(91 1243 635)'/%3E%3Crect x='1353' y='397' width='7' height='10' opacity='0.49' transform='rotate(106 1353 397)'/%3E%3Crect x='476' y='391' width='7' height='17' opacity='0.75' transform='rotate(20 476 391)'/%3E%3Crect x='112' y='407' width='4' height='8' opacity='0.42' transform='rotate(179 112 407)'/%3E%3Crect x='911' y='144' width='5' height='14' opacity='0.81' transform='rotate(25 911 144)'/%3E%3Crect x='1274' y='891' width='7' height='17' opacity='0.45' transform='rotate(137 1274 891)'/%3E%3Crect x='15' y='248' width='3' height='7' opacity='0.43' transform='rotate(111 15 248)'/%3E%3Crect x='1067' y='489' width='6' height='10' opacity='0.43' transform='rotate(159 1067 489)'/%3E%3Crect x='538' y='894' width='4' height='12' opacity='0.80' transform='rotate(1 538 894)'/%3E%3Crect x='917' y='922' width='3' height='17' opacity='0.83' transform='rotate(34 917 922)'/%3E%3Crect x='814' y='679' width='4' height='9' opacity='0.61' transform='rotate(38 814 679)'/%3E%3Crect x='75' y='769' width='7' height='15' opacity='0.32' transform='rotate(90 75 769)'/%3E%3Crect x='159' y='919' width='4' height='15' opacity='0.32' transform='rotate(161 159 919)'/%3E%3Crect x='1272' y='861' width='8' height='17' opacity='0.53' transform='rotate(138 1272 861)'/%3E%3Crect x='357' y='728' width='7' height='11' opacity='0.52' transform='rotate(42 357 728)'/%3E%3Crect x='1277' y='559' width='5' height='14' opacity='0.48' transform='rotate(132 1277 559)'/%3E%3Crect x='1044' y='423' width='4' height='10' opacity='0.85' transform='rotate(177 1044 423)'/%3E%3Crect x='911' y='872' width='8' height='9' opacity='0.37' transform='rotate(116 911 872)'/%3E%3Crect x='716' y='557' width='7' height='17' opacity='0.40' transform='rotate(87 716 557)'/%3E%3Crect x='643' y='166' width='6' height='13' opacity='0.58' transform='rotate(101 643 166)'/%3E%3Crect x='1090' y='362' width='7' height='7' opacity='0.60' transform='rotate(54 1090 362)'/%3E%3Crect x='292' y='723' width='4' height='10' opacity='0.54' transform='rotate(119 292 723)'/%3E%3Crect x='108' y='773' width='7' height='17' opacity='0.67' transform='rotate(164 108 773)'/%3E%3Crect x='1381' y='25' width='7' height='14' opacity='0.79' transform='rotate(130 1381 25)'/%3E%3Crect x='53' y='136' width='3' height='8' opacity='0.31' transform='rotate(15 53 136)'/%3E%3Crect x='871' y='946' width='4' height='8' opacity='0.67' transform='rotate(36 871 946)'/%3E%3Crect x='350' y='456' width='8' height='12' opacity='0.73' transform='rotate(121 350 456)'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;-webkit-mask:none;mask:none}
-::selection{background:var(--lapis);color:var(--on-accent)}
-:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
-.vjp{display:none;position:fixed;top:28%;margin:0;writing-mode:vertical-rl;font:400 28px/1.2 serif;letter-spacing:.14em;color:#DCE3EA;opacity:.85;pointer-events:none;z-index:0}
-.vjp-l{left:22px} .vjp-r{right:22px;top:24%}
-@media (min-width:1260px){.vjp{display:block}}
-
-.top{padding:50px 0 28px}
-.top h1{display:grid;justify-items:center;gap:6px;text-transform:none;font:inherit;line-height:1}
-.top h1 .pre{font:600 clamp(22px,2.4vw,30px)/1.1 var(--body);letter-spacing:.01em}
-.top h1 .big{font:900 clamp(96px,16vw,220px)/.84 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
-.top p{font-size:19px;color:#C6D0DA}
-
-.subject-title{font:600 clamp(30px,3.6vw,44px)/1.05 var(--body);text-transform:none;padding-bottom:6px;border-bottom:2px solid var(--ink);box-shadow:0 4px 0 -2px var(--ink);display:inline-block}
-.exams-head h3,.ready-txt b{font-family:var(--body);font-size:24px;font-weight:600;text-transform:none;letter-spacing:0}
-.result h2{font:600 clamp(32px,4vw,46px)/1.05 var(--body);text-transform:none;padding-bottom:6px;border-bottom:2px solid var(--ink);box-shadow:0 4px 0 -2px var(--ink);display:inline-block}
-
-.exams,.ready,.map,.qlist,.crib-ui{background:var(--paper);border:1.5px solid rgba(238,241,244,.45)}
-.exams .lbl{font:600 15px/1 var(--display);text-transform:none;letter-spacing:.02em}
-.exams .nx{font-size:18px}
-.exams .cnt{background:none;color:var(--ink);border:1.5px solid var(--ink);font:700 15px var(--display);padding:5px 12px}
-.exams li b{font:600 17px var(--display)}
-.exams li.cur b{color:var(--lapis)}
-
-.subj{background:var(--paper);border:1.5px solid rgba(238,241,244,.35)}
-.subj:hover{border-color:var(--ink)}
-.subj .name{font:600 21px/1.1 var(--display);text-transform:none;letter-spacing:.01em}
-.subj .when{font-family:var(--display);font-weight:500;letter-spacing:.02em}
-.subj[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-strong)}
-
-.views{background:none;border:0;border-bottom:1px solid rgba(238,241,244,.28);padding:0;gap:26px}
-.views button{padding:8px 0 10px;background:none;font:500 21px var(--display);color:var(--ink-soft)}
-.views button[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--lapis)}
-
-.seg button,.controls select,.search,.btn,.crib-zoom,.crib-ui select,.crib-ui input,.grades input{background:transparent;border:1px solid rgba(238,241,244,.4)}
-.seg button{font:500 17px var(--display);letter-spacing:.01em}
-.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-strong)}
-.seg button:hover:not([aria-pressed="true"]){border-color:var(--ink)}
-.mtog{background:var(--paper);border-color:rgba(238,241,244,.4)}
-.mt-l{font:600 16px var(--display)}
-
-.card{background:rgba(10,18,32,.94);border:1.5px solid rgba(238,241,244,.55);box-shadow:0 30px 90px -40px rgba(62,155,224,.45)}
-.qnum{font:600 16px var(--display);text-transform:none;letter-spacing:.02em}
-.qtext{font:700 clamp(25px,2.8vw,32px)/1.12 var(--body)}
-.runbar{position:relative;height:16px;background:
-  repeating-linear-gradient(90deg,rgba(238,241,244,.55) 0 1px,transparent 1px 10px) bottom/100% 6px no-repeat,
-  repeating-linear-gradient(90deg,rgba(238,241,244,.8) 0 1px,transparent 1px 50px) bottom/100% 13px no-repeat;
-  border-bottom:1px solid rgba(238,241,244,.8);overflow:visible}
-.runbar i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--lapis);box-shadow:0 0 10px #3E9BE0}
-.runbar i::after{content:"";position:absolute;right:-6px;top:-4.5px;width:12px;height:12px;border-radius:50%!important;background:var(--lapis);box-shadow:0 0 12px #3E9BE0}
-.opt{background:transparent;border:1px solid rgba(238,241,244,.4);font-size:19px;font-weight:600}
-.opt:hover:not(:disabled){border-color:var(--ink);background:var(--hover)}
-.key{background:none;color:var(--ink);font:600 20px var(--display)}
-.opt.right{background:var(--ink);border-color:var(--ink);color:var(--on-strong)}
-.opt.right .key{background:none;color:var(--on-strong)}
-.opt.right .mark{color:var(--on-strong)}
-.opt.wrong .key{background:none;color:var(--brick)}
-.opt.picked{border-color:var(--lapis);background:var(--hover)}
-.opt.picked .key{background:none;color:var(--lapis)}
-.feedback{font-size:18px}
-.btn{background:transparent;border:1px solid rgba(238,241,244,.5);font:600 19px var(--display);letter-spacing:.01em;padding:11px 24px}
-.btn:hover{background:var(--hover);border-color:var(--ink)}
-.btn.primary{background:var(--lapis);border-color:var(--lapis);color:var(--on-accent);font-weight:800;box-shadow:none}
-.btn.primary:hover{background:#9AD8FA;border-color:#9AD8FA;color:var(--on-accent);box-shadow:none}
-.tself .tyes:hover{background:#9AD8FA}
-.keys-hint kbd{background:var(--chip);border-color:var(--line)}
-
-.score,.ready-num{font-weight:800;color:var(--ink)}
-.ready-num small,.score small{color:var(--lapis)}
-.grade b{color:var(--ink);font-weight:800}
-.t.ok{box-shadow:0 0 6px rgba(108,196,245,.45)}
-.dots button{background:transparent}
-.dots .finish{border-color:rgba(238,241,244,.5)}
-.chart .pass{stroke:#4A5C74}
-.tip{background:#0E1A2B;border-color:var(--line)}
-.crib-view{background:#16263A}
-.qlist .q,.mistakes .q{font-weight:700}
-.legend b,.row-label,.qlist .n{font-family:var(--display)}
-.foot .btn{font-size:17px}
-.garland .wire{stroke:#2C3D53}
-.garland .b2{fill:#EEF1F4;filter:drop-shadow(0 0 5px #EEF1F4)}
-.fest-toggle{border-radius:50%!important;border-color:rgba(238,241,244,.5)}
-
-@media (max-width:720px){
-  body{font-size:16px}
-  .top,body.festive .top{padding:40px 0 10px}
-  .top h1{gap:2px}
-  .top h1 .pre{font-size:15px}
-  .top h1 .big{font-size:clamp(50px,15vw,64px)}
-  .views{gap:0}
-  .views button{flex:1;padding:8px 2px 10px;font-size:17px}
-  .qtext{font-size:21px}
-  .opt{font-size:15.5px;line-height:1.3}
-  .key{font-size:18px}
-  .btn{font-size:17px}
-  .subj .name{font-size:16px}
-  .nav{background:#0A1220}
-  .list-tools{background:#0A1220}
-  .exams .nx{font-size:16px}
-  .fest-toggle,body:not(.festive) .fest-toggle{background:#0A1220}
-}
 </style>
 </head>
 <body>
 <a class="skip" href="#card">Перейти к вопросу</a>
 <div class="garland" id="garland" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
-<p class="vjp vjp-l" lang="ja" aria-hidden="true">試験の一週間</p>
-<p class="vjp vjp-r" lang="ja" aria-hidden="true">最後まで諦めない</p>
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="pre">Подготовка к</span> <span class="big">сессии</span></h1>
+      <h1>Подготовка <em>к сессии</em></h1>
       <p>Выберите предмет и отвечайте на тестовые вопросы. После каждого ответа сразу видно, какой вариант правильный.</p>
     </div>
     <button class="fest-toggle" id="festToggle" type="button" aria-pressed="true" title="Снег и гирлянда" aria-label="Снег и гирлянда">❄</button>
@@ -1420,7 +1312,7 @@ html,body{margin:0;background:#3a3a3a}
 .bar b{margin-right:auto}
 .bar button{font:inherit;padding:9px 16px;border-radius:999px;border:1px solid #444;background:#1a1a1a;color:#f4f4f4;cursor:pointer}
 .bar button.on{background:#f4f4f4;color:#111;border-color:#f4f4f4}
-.bar .go{background:#6CC4F5;border-color:#6CC4F5;color:#0a0a0a;font-weight:700}
+.bar .go{background:#D4FF2A;border-color:#D4FF2A;color:#0a0a0a;font-weight:700}
 .pages{display:grid;gap:18px;justify-content:center;width:max-content;margin:0 auto;padding:18px}
 @page{size:A4;margin:0}
 @media print{
