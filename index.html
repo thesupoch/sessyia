@@ -512,6 +512,23 @@ body:not(.festive) .fest-toggle{top:8px}
   .fest-toggle,body:not(.festive) .fest-toggle{top:2px;right:-6px;width:40px;height:40px;background:var(--bg);z-index:6}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ——— Эффекты по мотивам Originkit ——— */
+.views{position:relative}
+.views button{position:relative;z-index:1;transition:color .2s}
+.views button[aria-pressed="true"]{background:none;box-shadow:none}
+.views-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--chip);box-shadow:inset 0 0 0 1px #333;pointer-events:none}
+.views-pill.on{transition:transform .42s cubic-bezier(.34,1.45,.64,1),width .42s cubic-bezier(.34,1.45,.64,1)}
+.tanswer.flip{transform-origin:50% 0;animation:flipIn .5s cubic-bezier(.2,.9,.25,1.05)}
+@keyframes flipIn{from{transform:perspective(900px) rotateX(-82deg);opacity:0}60%{opacity:1}}
+.holo{background:linear-gradient(105deg,var(--lapis) 0%,var(--lapis) 30%,#ffffff 42%,#7CF7FF 48%,#FF7AE0 54%,var(--lapis) 66%,var(--lapis) 100%);background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:holo 2.2s .25s ease-out both}
+.holo small{-webkit-text-fill-color:var(--ink-soft)}
+@keyframes holo{from{background-position:100% 0}to{background-position:0 0}}
+.legend .reset{position:relative;overflow:hidden}
+.legend .reset.arm{color:var(--brick);text-decoration:none;border:1px solid var(--brick);border-radius:999px;padding:4px 12px}
+.legend .reset.arm::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--brick);transform-origin:left;animation:drain 4s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
 </style>
 </head>
 <body>
@@ -533,7 +550,7 @@ body:not(.festive) .fest-toggle{top:8px}
 
   <div class="subject-bar">
     <div><h2 class="subject-title" id="subjectTitle"></h2><p class="subject-note" id="subjectNote" hidden></p></div>
-    <div class="views" role="group" aria-label="Режим просмотра">
+    <div class="views" role="group" aria-label="Режим просмотра"><span class="views-pill" id="viewsPill" aria-hidden="true"></span>
       <button id="tabTrain" aria-pressed="true">Тренировка</button>
       <button id="tabList" aria-pressed="false">Шпаргалка</button>
       <button id="tabStats" aria-pressed="false">Прогресс</button>
@@ -809,6 +826,7 @@ function renderSubjects() {
 $("subjects").onclick = e => { const b = e.target.closest(".subj"); if (b && b.dataset.id !== SUB.id && okToLeave()) selectSubject(b.dataset.id); };
 
 function selectSubject(id) {
+  if (typeof disarmReset === "function" && resetArm) disarmReset();
   SUB = SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
   Q = SUB.data; N = Q.length; store = SUB.store;
   blockOf = Q.map((q, i) => q.v != null ? q.v : Math.floor((parseInt(label(i), 10) - 1) / BLOCK));
@@ -1074,8 +1092,8 @@ function renderResult(card) {
   const used = ex ? fmtClock(ex.used) : "";
   card.innerHTML = `<div class="result">
     <h2>${ex ? "Экзамен завершён" : "Круг пройден"}</h2>
-    <div class="score">${right.length}<small> / ${ids.length}</small></div>
-    ${ex ? `<p class="grade"><b>${letter}</b>${word}, ${pct}%</p>` : ""}
+    <div class="score${pct >= 70 ? " holo" : ""}">${right.length}<small> / ${ids.length}</small></div>
+    ${ex ? `<p class="grade"><b class="${pct >= 50 ? "holo" : ""}">${letter}</b>${word}, ${pct}%</p>` : ""}
     <p>${[ex ? `Время: ${used}` : T ? `знаю ${pct}%` : `${pct}% верных ответов`, wrong.length ? `${T ? "не знаю" : "ошибок"}: ${wrong.length}` : "", blank.length ? `${ex ? "без ответа" : "пропущено"}: ${blank.length}` : ""].filter(Boolean).join(", ")}.</p>
     <div class="actions">
       ${redo.length ? `<button class="btn primary" id="redo">Разобрать ${redo.length} ${T ? plural(redo.length, "билет", "билета", "билетов") : plural(redo.length, "вопрос", "вопроса", "вопросов")}</button>` : ""}
@@ -1118,7 +1136,7 @@ function renderTicket(card) {
   let bottom;
   if (!shown) bottom = `<p class="thint">Ответьте вслух или про себя, затем проверьте.</p><button class="btn primary tshow" id="reveal">Показать ответ</button>`;
   else {
-    bottom = `<div class="tanswer">${ticketHtml(q)}</div>`;
+    bottom = `<div class="tanswer${run.flip === qi ? " flip" : ""}">${ticketHtml(q)}</div>`;
     if (mark === undefined) bottom += `<div class="tself"><span>Как вы ответили?</span><button class="btn tyes" id="know">Знаю</button><button class="btn tno" id="dunno">Не знаю</button></div>`;
     else {
       let hint = "";
@@ -1140,7 +1158,7 @@ function renderTicket(card) {
   else if (mark === undefined) { $("know").onclick = () => markTicket(true); $("dunno").onclick = () => markTicket(false); }
   $("prev").onclick = prev; $("next").onclick = next;
 }
-function revealTicket() { const qi = run.queue[run.pos]; run.reveal[qi] = true; render(); const b = $("know"); if (b) b.focus({ preventScroll: true }); }
+function revealTicket() { const qi = run.queue[run.pos]; run.reveal[qi] = true; run.flip = qi; render(); run.flip = null; const b = $("know"); if (b) b.focus({ preventScroll: true }); }
 function markTicket(ok) {
   const qi = run.queue[run.pos];
   if (!run.reveal[qi] || run.answers[qi] !== undefined) return;
@@ -1437,8 +1455,17 @@ function showView(v) {
   $("trainView").hidden = v !== "train"; $("listView").hidden = v !== "list"; $("statsView").hidden = v !== "stats"; $("cribView").hidden = v !== "crib";
   document.body.classList.toggle("is-list", v === "list"); document.body.classList.toggle("is-stats", v === "stats" || v === "crib");
   $("tabTrain").setAttribute("aria-pressed", v === "train"); $("tabList").setAttribute("aria-pressed", v === "list"); $("tabStats").setAttribute("aria-pressed", v === "stats"); $("tabCrib").setAttribute("aria-pressed", v === "crib");
+  movePill();
   if (v === "list") { markCurrent(null); renderList(); } else if (v === "stats") { markCurrent(null); renderStats(); } else if (v === "crib") { markCurrent(null); renderCrib(); } else if (run) render();
 }
+function movePill() {
+  const pill = $("viewsPill"), b = document.querySelector('.views button[aria-pressed="true"]');
+  if (!pill || !b) return;
+  pill.style.width = b.offsetWidth + "px"; pill.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (!pill.classList.contains("on")) requestAnimationFrame(() => pill.classList.add("on"));
+}
+addEventListener("resize", movePill);
+if (document.fonts) document.fonts.ready.then(movePill);
 $("tabTrain").onclick = () => showView("train");
 $("tabList").onclick = () => showView("list");
 $("tabStats").onclick = () => showView("stats");
@@ -1455,9 +1482,22 @@ $("auto").onchange = e => { store.opt.auto = e.target.checked; save(); };
 $("search").oninput = renderList;
 $("onlyBad").onchange = renderList;
 $("hardOnly").onchange = renderList;
+let resetArm = null;
+const resetLabel = "Сбросить прогресс";
+function disarmReset() { clearTimeout(resetArm); resetArm = null; const b = $("reset"); b.classList.remove("arm"); b.textContent = resetLabel; b.removeAttribute("aria-live"); }
 $("reset").onclick = () => {
-  if (!confirm(`Сбросить прогресс по предмету «${SUB.name}»? Отметки верных ответов и ошибок по всем ${N} вопросам и история экзаменов будут удалены. Другие предметы не изменятся.`)) return;
+  const b = $("reset");
+  if (!resetArm) {
+    b.setAttribute("aria-live", "polite");
+    b.textContent = `Стереть «${SUB.short}»? Нажмите ещё раз`;
+    b.title = `Отметки по всем ${N} вопросам и история экзаменов этого предмета будут удалены. Другие предметы не изменятся.`;
+    b.classList.remove("arm"); void b.offsetWidth; b.classList.add("arm");
+    resetArm = setTimeout(disarmReset, 4000);
+    return;
+  }
+  disarmReset();
   store.s = {}; store.ex = []; save(); startRun(); if (view === "list") renderList(); if (view === "stats") renderStats();
+  b.textContent = "Прогресс сброшен"; setTimeout(() => { if (!resetArm) b.textContent = resetLabel; }, 2000);
 };
 window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id !== SUB.id && SUBJECTS.some(s => s.id === id)) selectSubject(id); });
 document.addEventListener("keydown", e => {
